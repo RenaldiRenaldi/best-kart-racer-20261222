@@ -1,11 +1,12 @@
-# NUSANTARA KART GP
+# TERASERING TURBO — Nusantara Kart GP
 
 [![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/c/best-kart-racer-game-20261222-1600)
 [![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/RenaldiRenaldi/best-kart-racer-20261222/rank.svg)](https://make.fun/c/best-kart-racer-game-20261222-1600)
 [![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/RenaldiRenaldi/best-kart-racer-20261222/reward.svg)](https://make.fun/c/best-kart-racer-game-20261222-1600)
 
 A pseudo-3D chase-camera kart racer set on a miniature Indonesian
-archipelago at sunset: open water in every direction, tiny islands with
+archipelago in bright daylight: terraced rice paddies step down to the
+road on both sides, turquoise water in every direction, tiny islands with
 split candi-bentar gates, bamboo watch towers and palms, and an asphalt
 circuit with red-white kerbs crossing bridges between the islands.
 

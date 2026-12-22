@@ -25,16 +25,19 @@ export function applyShot(race, name) {
     player.driftDir = 1;
     player.driftCharge = 1.95; // orange tier
     player.item = 'rocket';
-    const ahead = [13, 27];
+    // Rivals sit in the gaps between the item-box lanes (-0.62/0/0.62) so
+    // no box ever covers a kart on the cover.
+    const ahead = [11, 21];
     const behind = [-10, -22, -36, -52, -70];
     race.karts.slice(1).forEach((kart, i) => {
       const offset = i < 2 ? ahead[i] : behind[i - 2];
       kart.total = player.total + offset * SEGMENT_LENGTH;
       kart.lap = 2;
-      kart.x = [-0.5, 0.38, 0.55, -0.6, 0.15, -0.3, 0.65][i];
+      kart.x = [-0.31, 0.31, 0.55, -0.6, 0.15, -0.3, 0.65][i];
       kart.speed = MAX_SPEED * 0.9;
     });
-    race.say('ORANGE DRIFT!', 99);
+    // No banner here: the drift charge bar already says ORANGE DRIFT —
+    // RELEASE!, and saying it twice wastes the cover.
     race.updateStandings();
     return 'race';
   }

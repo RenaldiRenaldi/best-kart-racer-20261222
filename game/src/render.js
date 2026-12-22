@@ -1,6 +1,8 @@
-// Pseudo-3D chase-camera renderer: sunset sky over open water, miniature
-// islands, a curving asphalt ribbon with red-white kerbs and bridges, then
-// karts, item boxes, rockets and a big readable HUD on top.
+// Pseudo-3D chase-camera renderer: bright daylight over terraced rice
+// fields and turquoise water, miniature islands, a curving asphalt ribbon
+// with red-white kerbs and bridges, then karts, item boxes, rockets and a
+// big readable HUD on top. TERASERING TURBO — the terraces are the track's
+// signature: stepped green paddies climb both sides of the road.
 import {
   SEGMENT_LENGTH, ROAD_WIDTH, CAMERA_HEIGHT, CAMERA_DEPTH, DRAW_DISTANCE,
   FOG_DENSITY, TOTAL_LAPS, MAX_SPEED, ITEMS, DRIFT_TIERS, clamp, lerp, formatTime,
@@ -86,26 +88,26 @@ export class Renderer {
   drawSkyAndSea(ctx, race, now) {
     const horizon = VIEW_H * 0.46;
     const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-    sky.addColorStop(0, '#2b1055');
-    sky.addColorStop(0.45, '#7597de');
-    sky.addColorStop(0.75, '#ff7e5f');
-    sky.addColorStop(1, '#feb47b');
+    sky.addColorStop(0, '#1d7fe0');
+    sky.addColorStop(0.45, '#4db2f0');
+    sky.addColorStop(0.8, '#a8e0f7');
+    sky.addColorStop(1, '#e8f9e8');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, VIEW_W, horizon + 2);
-    // Low sun with a warm halo, drifting slowly against the drive.
-    const sunX = VIEW_W * 0.72 - (race.player.total * 0.004 % 160);
-    const halo = ctx.createRadialGradient(sunX, horizon - 70, 10, sunX, horizon - 70, 240);
-    halo.addColorStop(0, 'rgba(255,214,120,0.95)');
-    halo.addColorStop(0.25, 'rgba(255,150,80,0.55)');
-    halo.addColorStop(1, 'rgba(255,120,80,0)');
+    // High midday sun with a soft halo, drifting slowly against the drive.
+    const sunX = VIEW_W * 0.78 - (race.player.total * 0.004 % 160);
+    const halo = ctx.createRadialGradient(sunX, 86, 10, sunX, 86, 210);
+    halo.addColorStop(0, 'rgba(255,246,190,0.95)');
+    halo.addColorStop(0.3, 'rgba(255,240,170,0.45)');
+    halo.addColorStop(1, 'rgba(255,240,170,0)');
     ctx.fillStyle = halo;
-    ctx.fillRect(sunX - 260, horizon - 330, 520, 360);
-    ctx.fillStyle = '#ffd97a';
+    ctx.fillRect(sunX - 230, -140, 460, 460);
+    ctx.fillStyle = '#fff3a6';
     ctx.beginPath();
-    ctx.arc(sunX, horizon - 70, 52, 0, Math.PI * 2);
+    ctx.arc(sunX, 86, 44, 0, Math.PI * 2);
     ctx.fill();
-    // Clouds and distant island silhouettes.
-    ctx.fillStyle = 'rgba(255,190,170,0.5)';
+    // White daylight clouds.
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
     for (let i = 0; i < 7; i++) {
       const cx = ((i * 263 + now * 6) % (VIEW_W + 240)) - 120;
       const cy = 46 + (i % 3) * 52;
@@ -114,24 +116,39 @@ export class Renderer {
       ctx.ellipse(cx + 52, cy + 8, 64, 13, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = 'rgba(43,45,90,0.75)';
+    // Distant terraced hills: stepped green paddies, the signature view.
     for (let i = 0; i < 6; i++) {
       const ix = ((i * 331 - race.player.total * 0.01) % (VIEW_W + 400) + VIEW_W + 400) % (VIEW_W + 400) - 200;
-      const iw = 150 + (i % 3) * 70;
-      ctx.beginPath();
-      ctx.moveTo(ix - iw / 2, horizon);
-      ctx.quadraticCurveTo(ix, horizon - 44 - (i % 3) * 18, ix + iw / 2, horizon);
-      ctx.closePath();
-      ctx.fill();
+      const iw = 220 + (i % 3) * 90;
+      const ih = 62 + (i % 3) * 26;
+      const steps = 5;
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        const wTop = iw * (1 - t * 0.78);
+        const wBot = iw * (1 - (s + 1) / steps * 0.78);
+        const yTop = horizon - ih * (t + 1 / steps);
+        const yBot = horizon - ih * t;
+        ctx.fillStyle = ['#57b84a', '#6fca52', '#8fdd5e', '#a8e063', '#c4ec7d'][s];
+        ctx.beginPath();
+        ctx.moveTo(ix - wBot / 2, yBot);
+        ctx.lineTo(ix - wTop / 2, yTop);
+        ctx.lineTo(ix + wTop / 2, yTop);
+        ctx.lineTo(ix + wBot / 2, yBot);
+        ctx.closePath();
+        ctx.fill();
+        // Flooded paddy glint on each terrace lip.
+        ctx.fillStyle = 'rgba(190,240,255,0.55)';
+        ctx.fillRect(ix - wTop / 2, yTop, wTop, 3);
+      }
     }
-    // Open water with moving sunset sparkle.
+    // Turquoise water with moving daylight sparkle.
     const sea = ctx.createLinearGradient(0, horizon, 0, VIEW_H);
-    sea.addColorStop(0, '#14608f');
-    sea.addColorStop(0.4, '#0d4d79');
-    sea.addColorStop(1, '#07304f');
+    sea.addColorStop(0, '#2fb3c9');
+    sea.addColorStop(0.4, '#1a8fb5');
+    sea.addColorStop(1, '#0d6e96');
     ctx.fillStyle = sea;
     ctx.fillRect(0, horizon, VIEW_W, VIEW_H - horizon);
-    ctx.strokeStyle = 'rgba(255,190,120,0.5)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
     ctx.lineWidth = 2;
     for (let i = 0; i < 46; i++) {
       const row = (i * 37) % 100 / 100;
@@ -156,10 +173,19 @@ export class Renderer {
       polygon(ctx, p1.x - p1.w * 1.5, p1.y, p1.x + p1.w * 1.5, p1.y,
         p2.x + p2.w * 1.5, p2.y, p2.x - p2.w * 1.5, p2.y, alt ? '#8a5a33' : '#7c4f2b');
     } else {
-      polygon(ctx, p1.x - p1.w * 3.6, p1.y, p1.x + p1.w * 3.6, p1.y,
-        p2.x + p2.w * 3.6, p2.y, p2.x - p2.w * 3.6, p2.y, alt ? '#e9c46a' : '#e3b959');
-      polygon(ctx, p1.x - p1.w * 2.45, p1.y, p1.x + p1.w * 2.45, p1.y,
-        p2.x + p2.w * 2.45, p2.y, p2.x - p2.w * 2.45, p2.y, alt ? '#2f9e5f' : '#289152');
+      // Terraced paddies step down to the road: alternating flooded and
+      // green bands, each band a terrace lip catching the daylight.
+      const terraceBand = Math.floor(seg.index / 4) % 3;
+      const bands = [
+        [4.4, ['#3f9e4d', '#4caf50', '#43a047'][terraceBand]],
+        [3.7, ['#79c94f', '#8fdd5e', '#6fca52'][terraceBand]],
+        [3.05, ['#b9e7a8', '#cdeeb4', '#a8e063'][terraceBand]],
+        [2.5, alt ? '#2f9e5f' : '#289152'],
+      ];
+      for (const [width, color] of bands) {
+        polygon(ctx, p1.x - p1.w * width, p1.y, p1.x + p1.w * width, p1.y,
+          p2.x + p2.w * width, p2.y, p2.x - p2.w * width, p2.y, color);
+      }
     }
     // Red-white kerbs, then asphalt.
     polygon(ctx, p1.x - p1.w * 1.16, p1.y, p1.x + p1.w * 1.16, p1.y,
@@ -200,7 +226,7 @@ export class Renderer {
       }
     }
     if (seg.fog < 0.985) {
-      ctx.fillStyle = `rgba(255,160,110,${(1 - seg.fog) * 0.5})`;
+      ctx.fillStyle = `rgba(200,235,250,${(1 - seg.fog) * 0.5})`;
       ctx.fillRect(0, p2.y, VIEW_W, Math.max(1, p1.y - p2.y));
     }
   }
@@ -246,7 +272,7 @@ export class Renderer {
     if (seg.finish) this.drawFinishGantry(ctx, seg);
     for (const box of seg.itemBoxes) {
       if (box.taken) continue;
-      const size = seg.p1.screen.w * 0.3;
+      const size = seg.p1.screen.w * 0.21;
       if (size < 5) continue;
       drawItemBox(ctx, seg.p1.screen.x + box.x * seg.p1.screen.w,
         seg.p1.screen.y - size * 0.85, size, now * 3.2 + box.spin);
@@ -590,7 +616,7 @@ export class Renderer {
     ctx.textAlign = 'left';
     ctx.font = '700 17px system-ui, sans-serif';
     ctx.fillStyle = '#b8c6ff';
-    ctx.fillText('ISLAND CIRCUIT', boxX + 16, boxY + 26);
+    ctx.fillText('TERRACE CIRCUIT', boxX + 16, boxY + 26);
     for (const kart of race.karts) {
       const segIndex = findSegmentIndex(this.track.segments, race.trackZ(kart));
       const nearest = points.reduce((best, pt) =>
