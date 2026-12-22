@@ -38,13 +38,13 @@ export const ITEMS = [
 
 export const RACERS = [
   { name: 'YOU', body: '#ff2e63', trim: '#ffe45e', helmet: '#ffffff', skill: 1.0 },
-  { name: 'SARI', body: '#00b8d9', trim: '#ffffff', helmet: '#ff2e63', skill: 0.985 },
-  { name: 'BIMA', body: '#ffb400', trim: '#273c75', helmet: '#273c75', skill: 0.975 },
-  { name: 'DEWI', body: '#7c3aed', trim: '#f9a8d4', helmet: '#fde68a', skill: 0.99 },
-  { name: 'ARJUNA', body: '#12b76a', trim: '#fef08a', helmet: '#ffffff', skill: 0.965 },
-  { name: 'LARAS', body: '#ff6b35', trim: '#1d3557', helmet: '#a8dadc', skill: 0.955 },
-  { name: 'GALIH', body: '#4361ee', trim: '#90e0ef', helmet: '#ffb400', skill: 0.98 },
-  { name: 'RANI', body: '#ef476f', trim: '#06d6a0', helmet: '#118ab2', skill: 0.945 },
+  { name: 'SARI', body: '#00b8d9', trim: '#ffffff', helmet: '#ff2e63', skill: 1.005 },
+  { name: 'BIMA', body: '#ffb400', trim: '#273c75', helmet: '#273c75', skill: 0.995 },
+  { name: 'DEWI', body: '#7c3aed', trim: '#f9a8d4', helmet: '#fde68a', skill: 1.01 },
+  { name: 'ARJUNA', body: '#12b76a', trim: '#fef08a', helmet: '#ffffff', skill: 0.985 },
+  { name: 'LARAS', body: '#ff6b35', trim: '#1d3557', helmet: '#a8dadc', skill: 0.975 },
+  { name: 'GALIH', body: '#4361ee', trim: '#90e0ef', helmet: '#ffb400', skill: 1.0 },
+  { name: 'RANI', body: '#ef476f', trim: '#06d6a0', helmet: '#118ab2', skill: 0.965 },
 ];
 
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

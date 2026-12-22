@@ -132,8 +132,8 @@ export function drawKart(ctx, racer, cx, groundY, w, opts = {}) {
   ctx.fillStyle = '#14213d';
   roundRect(ctx, -helmetR * 0.85 + steer * w * 0.02, helmetY - helmetR * 0.18, helmetR * 1.7, helmetR * 0.42, helmetR * 0.2);
   ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  roundRect(ctx, -helmetR * 0.6 + steer * w * 0.02, helmetY - helmetR * 0.1, helmetR * 0.55, helmetR * 0.14, helmetR * 0.07);
+  ctx.fillStyle = 'rgba(140,220,255,0.85)';
+  roundRect(ctx, -helmetR * 0.62 + steer * w * 0.02, helmetY - helmetR * 0.11, helmetR * 0.6, helmetR * 0.15, helmetR * 0.07);
   ctx.fill();
 
   if (opts.shield) {

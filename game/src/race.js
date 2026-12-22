@@ -264,8 +264,8 @@ export class Race {
 
     // Pace: personal skill, braking for bends, rubber-band within +/-8%.
     const gap = this.player.total - kart.total;
-    const rubber = clamp(gap / (SEGMENT_LENGTH * 160), -0.08, 0.08);
-    const curveSlow = 1 - Math.min(0.3, Math.abs(ahead.curve) * 0.045);
+    const rubber = clamp(gap / (SEGMENT_LENGTH * 130), -0.08, 0.08);
+    const curveSlow = 1 - Math.min(0.26, Math.abs(ahead.curve) * 0.034);
     let targetSpeed = MAX_SPEED * kart.racer.skill * curveSlow * (1 + rubber);
     if (kart.finished) targetSpeed = MAX_SPEED * 0.55;
     if (kart.spinTime > 0) targetSpeed = MAX_SPEED * 0.15;

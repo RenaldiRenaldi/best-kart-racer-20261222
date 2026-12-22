@@ -57,7 +57,7 @@ window.addEventListener('keydown', (event) => {
     uiState = uiState === 'race' ? 'paused' : 'race';
     refreshOverlays();
   }
-  if (event.code === 'Enter' && uiState === 'title') startRace();
+  if (event.code === 'Enter' && (uiState === 'title' || uiState === 'podium')) startRace();
   if (event.code === 'KeyR' && (uiState === 'paused' || uiState === 'podium')) startRace();
 });
 window.addEventListener('keyup', (event) => {

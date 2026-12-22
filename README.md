@@ -62,6 +62,11 @@ Music is an original gamelan-funk loop (metallophone plucks over a funk
 bass and kendang-style drums); every sound is synthesized in WebAudio.
 All names, art and music are original.
 
+The seven rivals each have their own pace and racing line, brake for bends,
+dodge oil, use nitro and drop slicks of their own, and rubber-band within
+plus or minus 8% so a race stays contested to the last lap — items and
+drift mini-turbos are how you break away.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -74,7 +74,7 @@ function scatterScenery(segments) {
   for (const [from, to] of bridgeRanges) {
     for (let n = from; n < Math.min(to, segments.length); n++) {
       segments[n].bridge = true;
-      if (n % 4 === 0) {
+      if (n % 3 === 0) {
         segments[n].sprites.push({ kind: 'rail', offset: -1.28, scale: 0.55 });
         segments[n].sprites.push({ kind: 'rail', offset: 1.28, scale: 0.55 });
       }

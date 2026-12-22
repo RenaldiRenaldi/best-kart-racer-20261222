@@ -271,7 +271,7 @@ export class Renderer {
         boost: kart.boostTime > 0,
         shield: kart.shieldTime > 0,
       });
-      if (pos.dz < SEGMENT_LENGTH * 42 && w > 42) {
+      if (pos.dz < SEGMENT_LENGTH * 48 && w > 40) {
         ctx.font = `800 ${clamp(w * 0.17, 12, 24)}px system-ui, sans-serif`;
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;

@@ -31,7 +31,7 @@ export function applyShot(race, name) {
       const offset = i < 2 ? ahead[i] : behind[i - 2];
       kart.total = player.total + offset * SEGMENT_LENGTH;
       kart.lap = 2;
-      kart.x = [-0.45, 0.4, 0.55, -0.6, 0.15, -0.3, 0.65][i];
+      kart.x = [-0.5, 0.38, 0.55, -0.6, 0.15, -0.3, 0.65][i];
       kart.speed = MAX_SPEED * 0.9;
     });
     race.say('ORANGE DRIFT!', 99);
